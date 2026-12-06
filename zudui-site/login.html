@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>登录 · 组队吧</title>
+<meta name="description" content="登录组队吧，发起组队、找队友、找比赛，在频道里聊起来。" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230abab5'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='27' r='6.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='40' cy='27' r='5.5' fill='none' stroke='%23fff' stroke-width='3' opacity='.75'/%3E%3Cpath d='M14 46c1.6-6 6-9 11-9s9.4 3 11 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M34 39c4 .6 6.6 3.4 8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body class="auth">
+
+<!-- ================= 左侧品牌 ================= -->
+<aside class="auth-aside">
+  <a class="auth-brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+        <circle cx="25" cy="26" r="6.4" />
+        <circle cx="40" cy="26" r="5.4" opacity=".8" />
+        <path d="M14 46c1.6-6.2 6-9.4 11-9.4S35.4 39.8 37 46" />
+        <path d="M35 38.6c4 .8 6.4 3.6 7.8 7.4" opacity=".8" />
+      </svg>
+    </span>
+    <span>
+      <strong>组队吧</strong>
+      <em>TEAM UP · TOGETHER</em>
+    </span>
+  </a>
+
+  <div class="auth-hero">
+    <h1>先找到对的人，<br />再一起把事情做成。</h1>
+    <p>组队吧是一个为比赛、项目、兴趣而生的组队社区。写一张名片，说清你会什么、什么时候有空，剩下的交给匹配。</p>
+
+    <ul class="auth-points">
+      <li>
+        <span class="pt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>
+        </span>
+        <span><strong>技能 · 时间 · 目标 三重匹配</strong><span>不用一个个私聊问「还缺人吗」</span></span>
+      </li>
+      <li>
+        <span class="pt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5.5a2 2 0 0 0 0 4H8M16 5h2.5a2 2 0 0 1 0 4H16"/><path d="M12 12v4M8.5 20h7"/></svg>
+        </span>
+        <span><strong>比赛信息集中在一处</strong><span>校赛、省赛、国赛，报名倒计时提醒</span></span>
+      </li>
+      <li>
+        <span class="pt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15v9.5h-9L6 20v-4H4.5z"/><path d="M8 10.5h8M8 13h5"/></svg>
+        </span>
+        <span><strong>频道里先聊，再决定要不要组队</strong><span>按比赛、兴趣分圈子，随时有人接话</span></span>
+      </li>
+    </ul>
+
+    <div class="auth-people">
+      <p><strong>注册之后</strong>，你的名片会出现在「找队友」里，<br />别人能邀请你，你也能邀请别人。</p>
+    </div>
+  </div>
+
+  <div class="auth-aside-foot">
+    <span>比赛组队</span><span class="dot"></span>
+    <span>项目协作</span><span class="dot"></span>
+    <span>兴趣圈子</span>
+  </div>
+</aside>
+
+<!-- ================= 右侧表单 ================= -->
+<main class="auth-main">
+  <div class="auth-main-top">
+    <span>还没有账号？</span>
+    <a href="#" id="switchHint">立即注册</a>
+  </div>
+
+  <div class="auth-card">
+    <a class="auth-mobile-brand" href="index.html" aria-label="返回首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <circle cx="25" cy="26" r="6.4" />
+          <circle cx="40" cy="26" r="5.4" opacity=".8" />
+          <path d="M14 46c1.6-6.2 6-9.4 11-9.4S35.4 39.8 37 46" />
+          <path d="M35 38.6c4 .8 6.4 3.6 7.8 7.4" opacity=".8" />
+        </svg>
+      </span>
+      <strong>组队吧</strong>
+    </a>
+
+    <h2 class="auth-title" id="authTitle">欢迎回来</h2>
+    <p class="auth-sub" id="authSub">登录后继续你的组队进度，新的邀请在等你。</p>
+
+    <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+      <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-tab="login">登录</button>
+      <button class="auth-tab" type="button" role="tab" aria-selected="false" data-tab="register">注册</button>
+    </div>
+
+    <p class="auth-error" id="authError" role="alert" hidden>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>
+      <span id="authErrorText"></span>
+    </p>
+
+    <!-- ---------- 登录 ---------- -->
+    <form class="auth-form" id="loginForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="loginPhone">手机号</label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+          <input class="input" id="loginPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="loginPassword">密码</label>
+          <a href="#" id="forgotLink">忘记密码？</a>
+        </div>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2"/></svg>
+          <input class="input has-toggle" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+          <button class="pw-toggle" type="button" data-pw="loginPassword" aria-label="显示密码">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <label class="check"><input type="checkbox" id="remember" checked />保持登录</label>
+        <span style="font-size:12px;color:var(--muted-2)">账号只保存在本机浏览器</span>
+      </div>
+
+      <div class="auth-submit">
+        <button class="btn btn-primary" type="submit" id="loginSubmit">
+          登录
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- ---------- 注册 ---------- -->
+    <form class="auth-form" id="registerForm" novalidate hidden>
+      <div class="field">
+        <label class="field-label" for="regNick">昵称 <span>别人会这样称呼你</span></label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 20c.8-3.8 3.5-5.8 7-5.8s6.2 2 7 5.8"/></svg>
+          <input class="input" id="regNick" name="nick" type="text" maxlength="12" autocomplete="nickname" placeholder="例：一起做点事" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regPhone">手机号 <span>用作登录账号</span></label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+          <input class="input" id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regPassword">设置密码 <span>至少 6 位，不能用手机号</span></label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2"/></svg>
+          <input class="input has-toggle" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="至少 6 位字符" />
+          <button class="pw-toggle" type="button" data-pw="regPassword" aria-label="显示密码">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regPassword2">确认密码</label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2"/></svg>
+          <input class="input has-toggle" id="regPassword2" name="password2" type="password" autocomplete="new-password" placeholder="再输入一次密码" />
+          <button class="pw-toggle" type="button" data-pw="regPassword2" aria-label="显示密码">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="regHint">密码提示 <span>可留空，忘记密码时会显示</span></label>
+        <input class="input" id="regHint" maxlength="30" placeholder="例：我最喜欢的球队 + 生日后四位" autocomplete="off" />
+      </div>
+
+      <div class="auth-row">
+        <label class="check"><input type="checkbox" id="agree" />我已阅读并同意 <a href="terms.html" target="_blank" rel="noopener">服务条款</a></label>
+      </div>
+
+      <div class="auth-submit">
+        <button class="btn btn-primary" type="submit" id="registerSubmit">
+          创建账号
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- ---------- 重置密码 ---------- -->
+    <form class="auth-form" id="resetForm" novalidate hidden>
+      <p class="auth-sub" style="margin-bottom:4px">输入注册时保存的恢复码来重置密码，恢复码只校验一次。</p>
+      <div class="field">
+        <label class="field-label" for="resetPhone">手机号</label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+          <input class="input" id="resetPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="注册时用的手机号" />
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="showHintBtn" style="margin-top:8px">查看密码提示</button>
+        <p class="composer-hint" id="hintText" style="padding-left:0"></p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="resetCode">恢复码 <span>形如 ABCD-EFGH</span></label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/></svg>
+          <input class="input" id="resetCode" type="text" maxlength="12" autocomplete="off" placeholder="ABCD-EFGH" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="resetPassword">新密码 <span>至少 6 位</span></label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2"/></svg>
+          <input class="input has-toggle" id="resetPassword" type="password" autocomplete="new-password" placeholder="至少 6 位字符" />
+          <button class="pw-toggle" type="button" data-pw="resetPassword" aria-label="显示密码">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="resetPassword2">确认新密码</label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v2"/></svg>
+          <input class="input" id="resetPassword2" type="password" autocomplete="new-password" placeholder="再输入一次新密码" />
+        </div>
+      </div>
+      <div class="auth-submit">
+        <button class="btn btn-primary" type="submit" id="resetSubmit">重置密码并登录</button>
+      </div>
+      <p class="auth-legal"><a href="#" id="backToLogin">← 返回登录</a></p>
+    </form>
+
+    <!-- ---------- 恢复码展示 ---------- -->
+    <section class="recovery-panel" id="recoveryPanel" hidden>
+      <h3 id="recoveryTitle">保存你的恢复码</h3>
+      <p id="recoveryDesc">忘记密码时，需要用它证明你是账号主人。它只显示这一次，请立刻保存到备忘录。</p>
+      <div class="recovery-code" id="recoveryCode">----</div>
+      <button class="btn btn-primary btn-block" type="button" id="recoveryDone">我已保存，进入组队吧</button>
+      <p class="auth-legal">恢复码不会再次显示；如果丢失，只能换手机号重新注册。</p>
+    </section>
+
+    <div class="auth-divider">还没有账号？</div>
+    <button class="demo-btn" type="button" id="goRegister">
+      去注册一个账号
+    </button>
+
+    <p class="auth-legal">登录即代表你同意 <a href="terms.html" target="_blank" rel="noopener">服务条款</a> 与 <a href="terms.html#privacy" target="_blank" rel="noopener">隐私政策</a>。<br />账号与数据保存在这台服务器上，换设备登录仍然可见。</p>
+  </div>
+</main>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<script src="assets/js/login.js" defer></script>
+</body>
+</html>
+

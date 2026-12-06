@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>组队吧 · 找到能一起把事做成的人</title>
+<meta name="description" content="组队吧：发一张组队名片，按技能、空闲时间、目标匹配队友；发起组队、找队友、写名片、在频道里聊天，一个网站完成从认识到成队。" />
+<meta name="theme-color" content="#0abab5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230abab5'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='27' r='6.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='40' cy='27' r='5.5' fill='none' stroke='%23fff' stroke-width='3' opacity='.75'/%3E%3Cpath d='M14 46c1.6-6 6-9 11-9s9.4 3 11 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M34 39c4 .6 6.6 3.4 8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<link rel="stylesheet" href="assets/css/landing.css" />
+</head>
+<body class="landing">
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="组队吧首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <circle cx="25" cy="26" r="6.4" />
+          <circle cx="40" cy="26" r="5.4" opacity=".8" />
+          <path d="M14 46c1.6-6.2 6-9.4 11-9.4S35.4 39.8 37 46" />
+          <path d="M35 38.6c4 .8 6.4 3.6 7.8 7.4" opacity=".8" />
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">组队吧</span>
+        <span class="brand-sub">TEAM UP · TOGETHER</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#features">能做什么</a>
+      <a href="#how">怎么开始</a>
+      <a href="#channels">频道</a>
+      <a href="app.html">进入大厅</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="login.html">登录</a>
+      <a class="btn btn-primary btn-sm" href="login.html?mode=register">
+        免费加入
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <span class="hero-glow a" aria-hidden="true"></span>
+    <span class="hero-glow b" aria-hidden="true"></span>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-badge">
+          <span class="pulse" aria-hidden="true"></span>
+          多人共用 · 数据存在自己的服务器
+        </span>
+        <h1 class="hero-title">
+          一个人也能开始，<br />
+          <span class="grad-text">一群人才能做成。</span>
+        </h1>
+        <p class="hero-lead">
+          写一张组队名片，说清你会什么、什么时候有空、想拿什么结果。
+          组队吧帮你找到同频的人 —— 发起组队、找人、写名片、在频道里聊到半夜，都在一个地方。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="login.html?mode=register">
+            开始组队
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="app.html">先去大厅逛逛</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>实时</b> 队伍与频道共享</li>
+          <li><b>私密</b> 数据只在自己的服务器</li>
+          <li><b>免费</b> 不需要短信服务</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="frame">
+          <div class="frame-bar"><i></i><i></i><i></i><span>组队吧 · 大厅</span></div>
+          <div class="frame-body">
+            <div class="mini-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+              搜比赛、找队友、逛频道…
+            </div>
+            <div class="mini-row">
+              <div class="mini-card">
+                <div class="mini-person">
+                  <span class="avatar" data-tone="mint">你</span>
+                  <span><strong>你的名片</strong><em>数据分析 · 96% 匹配</em></span>
+                </div>
+                <div class="mini-tags"><span>数据分析</span><span class="alt">周三晚</span></div>
+                <div class="mini-line m"></div>
+                <div class="mini-line s"></div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-person">
+                  <span class="avatar" data-tone="ice">队</span>
+                  <span><strong>队友的名片</strong><em>前端开发 · 92% 匹配</em></span>
+                </div>
+                <div class="mini-tags"><span>前端开发</span><span class="alt">周末</span></div>
+                <div class="mini-line m"></div>
+                <div class="mini-line s"></div>
+              </div>
+            </div>
+            <div class="mini-card wide">
+              <div class="mini-person">
+                <span class="avatar" data-tone="deep">赛</span>
+                <span><strong>全国大学生数字创新挑战赛</strong><em>报名中 · 等你发起队伍</em></span>
+              </div>
+              <div class="mini-tags"><span>创新创业</span><span class="alt">4 人成队</span><span>全国赛</span></div>
+            </div>
+            <div class="mini-cta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              发起一支新队伍
+              <span>30 秒填写</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card one">
+          <span class="avatar" data-tone="paper">✓</span>
+          <span><strong>组队成功</strong><em>队友已加入你的队伍</em></span>
+          <span class="ok-dot" aria-hidden="true"></span>
+        </div>
+        <div class="float-card two">
+          <span class="avatar" data-tone="cyan">3</span>
+          <span><strong>频道新消息</strong><em>#比赛交流 · 3 人正在讨论</em></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 功能 ============ -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">WHAT YOU CAN DO</p>
+        <h2>比赛前的所有事，一个网站做完</h2>
+        <p>不用在群聊里翻记录，也不用挨个私聊问「你还缺人吗」。</p>
+      </header>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.8 3.2-5.8 6.2-5.8s5.5 2 6.2 5.8"/><path d="M17 8v6M14 11h6"/></svg>
+          </span>
+          <h3>发起组队</h3>
+          <p>说清楚要打什么比赛、缺哪类角色、什么时候碰头，一条招募就走起来了。</p>
+          <ul>
+            <li>绑定目标比赛</li>
+            <li>设置缺位与人数</li>
+            <li>生成可分享的队伍页</li>
+          </ul>
+        </article>
+
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l4.5 4.5"/><path d="M8 11h6M11 8v6"/></svg>
+          </span>
+          <h3>找队友</h3>
+          <p>按技能、空闲时间、目标三重匹配，先看名片再决定要不要打招呼。</p>
+          <ul>
+            <li>匹配度实时计算</li>
+            <li>技能 / 时间筛选</li>
+            <li>一键发出邀请</li>
+          </ul>
+        </article>
+
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5.5a2 2 0 0 0 0 4H8M16 5h2.5a2 2 0 0 1 0 4H16"/><path d="M12 12v4M8.5 20h7"/><path d="M10 20c0-1.6.8-2.6 2-2.6s2 1 2 2.6"/></svg>
+          </span>
+          <h3>加好友</h3>
+          <p>把聊得来的人加成好友，之后邀请组队、转发频道都更快。</p>
+          <ul>
+            <li>按手机号搜索</li>
+            <li>在线状态可见</li>
+            <li>一键邀请组队</li>
+          </ul>
+        </article>
+
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15v9.5h-9L6 20v-4H4.5z"/><path d="M8 10.5h8M8 13h5"/></svg>
+          </span>
+          <h3>频道聊天</h3>
+          <p>比赛交流、技术互助、闲聊灌水，各有各的圈子，不必挤在一个大群。</p>
+          <ul>
+            <li>按兴趣分频道</li>
+            <li>在线成员可见</li>
+            <li>消息不丢</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 怎么开始 ============ -->
+  <section class="section" id="how" style="padding-top: 0;">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>三步，从零到一支队伍</h2>
+      </header>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="num">STEP 01</span>
+          <h3>写一张名片</h3>
+          <p>昵称、技能标签、每周有空的时段、想达成的目标。填得越实在，匹配越准。</p>
+          <span class="connect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </article>
+
+        <article class="step-card">
+          <span class="num">STEP 02</span>
+          <h3>找到同频的人</h3>
+          <p>系统按「技能 55% + 时间 30% + 目标 15%」算匹配度，你只要点一下邀请。</p>
+          <span class="connect" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </article>
+
+        <article class="step-card">
+          <span class="num">STEP 03</span>
+          <h3>在频道里磨合</h3>
+          <p>成队后进队伍频道，约时间、分任务、改方案。比赛结束后队伍会留档。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 频道展示 ============ -->
+  <section class="section" id="channels" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="showcase">
+        <div>
+          <p class="eyebrow">CHANNELS</p>
+          <h2 style="margin-top:10px;">聊得来的队伍，<br />往往先聊得来。</h2>
+          <p>
+            组队吧的频道按兴趣和比赛拆开：你在找队友的频道发一条招募，
+            在比赛交流里问一句「这个赛题去年怎么解的」，总有人接话。
+          </p>
+          <ul class="showcase-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>综合大厅、找队友、比赛交流、技术互助</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>频道里直接 @ 人，约一次线上碰头</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>队伍频道只有队员可见</li>
+          </ul>
+          <a class="btn btn-primary" href="app.html#channels" style="margin-top: 26px;">
+            进频道看看
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="chat-mock" aria-hidden="true">
+          <div class="ch-list">
+            <div class="ch-item on"><i>#</i>综合大厅</div>
+            <div class="ch-item"><i>#</i>找队友</div>
+            <div class="ch-item"><i>#</i>比赛交流</div>
+            <div class="ch-item"><i>#</i>技术互助</div>
+            <div class="ch-item"><i>#</i>深夜闲聊</div>
+          </div>
+          <div class="ch-main">
+            <div class="ch-head">
+              <strong># 比赛交流</strong>
+              <span>36 人在线</span>
+            </div>
+            <div class="ch-body">
+              <div class="mock-msg">
+                <span class="avatar" data-tone="mint">队</span>
+                <span class="bubble">数字创新赛的赛题出了，有人想一起拆一下吗？</span>
+              </div>
+              <div class="mock-msg">
+                <span class="avatar" data-tone="ice">友</span>
+                <span class="bubble">我会做数据看板，缺一个写商业逻辑的</span>
+              </div>
+              <div class="mock-msg me">
+                <span class="bubble">我们队正好缺前端，晚上八点语音？</span>
+              </div>
+              <div class="mock-msg">
+                <span class="avatar" data-tone="cyan">你</span>
+                <span class="bubble">可以，我把去年的作品发频道里</span>
+              </div>
+            </div>
+            <div class="ch-input">说点什么…<span>↑</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>下一个队友，可能就在下一条消息里</h2>
+          <p>注册只要 30 秒，不用绑定任何东西。先写名片，再慢慢挑。</p>
+        </div>
+        <a class="btn btn-lg" href="login.html?mode=register">
+          立即开始
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+            <circle cx="25" cy="26" r="6.4" />
+            <circle cx="40" cy="26" r="5.4" opacity=".8" />
+            <path d="M14 46c1.6-6.2 6-9.4 11-9.4S35.4 39.8 37 46" />
+            <path d="M35 38.6c4 .8 6.4 3.6 7.8 7.4" opacity=".8" />
+          </svg>
+        </span>
+        <span>
+          <strong>组队吧</strong>
+          <p>让想做事的人先遇见彼此</p>
+        </span>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="app.html">组队大厅</a>
+        <a href="app.html#matches">找队友</a>
+        <a href="app.html#channels">频道</a>
+        <a href="login.html">登录</a>
+        <a href="terms.html">服务条款</a>
+      </nav>
+    </div>
+    <p class="footer-copy">© 2026 组队吧 · TEAM UP TOGETHER　本页面为产品演示，数据仅存于本地浏览器。</p>
+  </div>
+</footer>
+
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
+
+
+

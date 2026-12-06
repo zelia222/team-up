@@ -1,0 +1,153 @@
+/* ============================================================
+   组队吧 · 名片分享页
+   ============================================================ */
+
+.card-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(760px 420px at 84% -6%, #e0faf7 0%, rgba(224, 250, 247, 0) 62%),
+    radial-gradient(680px 380px at 6% 2%, #e6f6ff 0%, rgba(230, 246, 255, 0) 56%),
+    #fff;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 68px;
+  padding: 0 max(20px, calc((100% - 760px) / 2));
+}
+.card-brand { display: flex; align-items: center; gap: 10px; }
+.card-header .brand-mark {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  background: var(--grad-brand);
+  display: grid; place-items: center;
+  box-shadow: 0 8px 18px -10px rgba(10, 186, 181, .9);
+  flex: none;
+}
+.card-header .brand-mark svg { width: 21px; height: 21px; }
+.card-brand strong { display: block; font-size: 17px; font-weight: 900; line-height: 1.15; }
+.card-brand em {
+  display: block;
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  color: var(--muted-2);
+}
+.card-header > .btn { margin-left: auto; }
+
+.card-main {
+  flex: 1;
+  width: min(560px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 26px 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.shared-card {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 34px 70px -48px rgba(4, 80, 86, .55);
+  overflow: hidden;
+  position: relative;
+  animation: pop-in .35s ease;
+}
+.sc-band {
+  height: 92px;
+  background:
+    radial-gradient(300px 160px at 82% 0%, rgba(255, 255, 255, .35), transparent 65%),
+    linear-gradient(112deg, #0abab5, #22d3ee 58%, #38bdf8);
+  position: relative;
+}
+.sc-band::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -70px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .38);
+  box-shadow: 0 0 0 26px rgba(255, 255, 255, .09);
+}
+.sc-body { padding: 0 28px 24px; position: relative; }
+.sc-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  margin-top: -39px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #5eead4, #0abab5);
+  border: 4px solid #fff;
+  box-shadow: 0 14px 28px -16px rgba(4, 74, 80, .6);
+  position: relative;
+  z-index: 2;
+}
+.sc-avatar[data-tone="cyan"] { background: linear-gradient(135deg, #22d3ee, #38bdf8); }
+.sc-avatar[data-tone="deep"] { background: linear-gradient(135deg, #0abab5, #0e7490); }
+.sc-avatar[data-tone="ice"] { background: linear-gradient(135deg, #7dd3fc, #a5f3fc); color: #0e7490; }
+.sc-avatar[data-tone="paper"] { background: linear-gradient(135deg, #f0fdfc, #dff7f6); color: var(--tiffany-ink); }
+
+.sc-nick {
+  margin-top: 14px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+.sc-headline { margin-top: 6px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.sc-rows { margin: 18px 0 0; display: grid; gap: 12px; }
+.sc-rows > div { display: grid; grid-template-columns: 68px 1fr; gap: 10px; }
+.sc-rows dt { font-size: 12.5px; color: var(--muted-2); font-weight: 700; padding-top: 2px; }
+.sc-rows dd { font-size: 13px; color: var(--ink-2); line-height: 1.75; }
+.sc-foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.sc-note { margin-left: auto; font-size: 11px; color: var(--muted-2); }
+
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.card-copy-state { width: 100%; text-align: center; font-size: 11.5px; color: var(--muted-2); min-height: 16px; }
+
+.card-empty {
+  width: 100%;
+  text-align: center;
+  padding: 44px 28px;
+  background: #fff;
+  border: 1px dashed var(--line-strong);
+  border-radius: 22px;
+}
+.card-empty h1 { font-size: 22px; font-weight: 900; }
+.card-empty p { margin: 12px auto 22px; font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 26em; }
+
+.card-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-2);
+  padding: 18px 0 30px;
+}
+
+@media (max-width: 560px) {
+  .card-header { height: 60px; }
+  .sc-body { padding: 0 20px 20px; }
+  .sc-nick { font-size: 23px; }
+  .card-main { padding-top: 18px; }
+}

@@ -1,0 +1,692 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>组队吧 · 大厅</title>
+<meta name="description" content="组队吧：发起组队、找队友、写名片，在频道里聊到成队。" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230abab5'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='27' r='6.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='40' cy='27' r='5.5' fill='none' stroke='%23fff' stroke-width='3' opacity='.75'/%3E%3Cpath d='M14 46c1.6-6 6-9 11-9s9.4 3 11 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M34 39c4 .6 6.6 3.4 8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="app-body">
+
+<!-- ============ 图标精灵 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5v-5.5H9V20H4z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.8 3.2-5.8 6.2-5.8s5.5 2 6.2 5.8"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.4c2.2.3 3.7 2 4.2 4.6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5.2H5.2a2 2 0 0 0 0 4H8M16 5.2h2.8a2 2 0 0 1 0 4H16"/><path d="M12 12.5V17M8.5 20.5h7"/><path d="M10 20.5c0-1.8 1-2.8 2-2.8s2 1 2 2.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="3.2"/><circle cx="8.6" cy="11" r="2.2"/><path d="M5.4 16.4c.5-2 1.8-2.9 3.2-2.9s2.7.9 3.2 2.9"/><path d="M15.5 10h3.4M15.5 13.6h2.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6h15.2v9.6h-9L6 20v-3.8H4.4z"/><path d="M8.2 10.4h7.6M8.2 13h4.6"/></symbol>
+  <symbol id="i-teams" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.8"/><circle cx="16" cy="9" r="2.8"/><path d="M3 19c.5-3 2.4-4.6 5-4.6s4.5 1.6 5 4.6"/><path d="M13.6 15c2.4-.3 4.2 1.2 4.9 4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.6a6 6 0 0 1 12 0c0 4 1.5 5.4 1.5 5.4h-15S6 13.6 6 9.6z"/><path d="M10 18.4a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.6 4.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15" rx="3"/><path d="M3.6 9.8h16.8M8.2 3.4v3.6M15.8 3.4v3.6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12L20 4.5 14 20l-3-7-6.5-1z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 14.2c.9 1.4 2 2 3.4 2s2.5-.6 3.4-2"/><path d="M9.2 9.6h.1M14.8 9.6h.1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3"/><circle cx="8.6" cy="9.6" r="1.6"/><path d="M20.6 15.4l-4.4-4.2-8.2 8.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.8a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 0 0-5.1-5.1L11.3 7.4"/><path d="M14 10.2a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 0 0 5.1 5.1l1.3-1.3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l.9-4.2 10-10a2.4 2.4 0 0 1 3.4 3.4l-10 10z"/><path d="M13.6 6.4l4 4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14"/><path d="M17 8.5l3.5 3.5-3.5 3.5M20.5 12H10"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.5 4L7.8 20M16.2 4l-1.7 16M4.5 9h15.2M3.9 15h15.2"/></symbol>
+  <symbol id="i-members" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="3.2"/><path d="M4 19c.7-3.4 3-5.2 6-5.2s5.3 1.8 6 5.2"/><path d="M16.4 6.2a2.8 2.8 0 0 1 0 5.4M18.4 18.8c-.4-2-1.4-3.4-2.8-4.1"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.6L5 13.4h5.8L10.2 21.4 18.4 10.4h-5.8z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15.4 8.6l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-friend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M3.6 20c.7-3.8 3.2-5.8 6.4-5.8 1.2 0 2.3.3 3.2.9"/><path d="M17.5 14.5v5M15 17h5"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5c-3 1.4-4 4-4 7.2V18h5v-5H7.2c0-2 .8-3.6 2.9-4.6z"/><path d="M19 6.5c-3 1.4-4 4-4 7.2V18h5v-5h-3.3c0-2 .8-3.6 2.9-4.6z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M8.8 10.7l6.4-3.4M8.8 13.3l6.4 3.4"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8 12.4l2.6 2.6L16 9.6"/></symbol>
+</svg>
+
+<div class="app-shell" id="appShell">
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <!-- ================= 侧边栏 ================= -->
+  <aside class="sidebar" aria-label="侧边导航">
+    <a class="side-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <circle cx="25" cy="26" r="6.4" />
+          <circle cx="40" cy="26" r="5.4" opacity=".8" />
+          <path d="M14 46c1.6-6.2 6-9.4 11-9.4S35.4 39.8 37 46" />
+          <path d="M35 38.6c4 .8 6.4 3.6 7.8 7.4" opacity=".8" />
+        </svg>
+      </span>
+      <span><strong>组队吧</strong><em>TEAM UP</em></span>
+    </a>
+
+    <button class="side-cta" type="button" data-go="create">
+      <svg width="16" height="16"><use href="#i-plus"/></svg>
+      发起组队
+    </button>
+
+    <div class="side-scroll">
+      <p class="nav-label">发现</p>
+      <a class="nav-item is-active" href="#home" data-view="home">
+        <svg><use href="#i-home"/></svg>大厅
+      </a>
+      <a class="nav-item" href="#matches" data-view="matches">
+        <svg><use href="#i-users"/></svg>找队友
+      </a>
+
+
+      <p class="nav-label">我的</p>
+      <a class="nav-item" href="#competitions" data-view="competitions">
+        <svg><use href="#i-trophy"/></svg>找比赛
+      </a>
+      <a class="nav-item" href="#teams" data-view="teams">
+        <svg><use href="#i-teams"/></svg>我的队伍
+        <span class="nav-badge" id="teamBadge" hidden>0</span>
+      </a>
+      <a class="nav-item" href="#profile" data-view="profile">
+        <svg><use href="#i-card"/></svg>我的名片
+      </a>
+      <a class="nav-item" href="#friends" data-view="friends">
+        <svg><use href="#i-friend"/></svg>好友
+        <span class="nav-badge" id="friendBadge">5</span>
+      </a>
+      <a class="nav-item" href="#channels" data-view="channels">
+        <svg><use href="#i-chat"/></svg>频道
+        <span class="nav-badge" id="chatBadge">3</span>
+      </a>
+      <a class="nav-item" href="#create" data-view="create">
+        <svg><use href="#i-plus"/></svg>发起组队
+      </a>
+    </div>
+
+    <div class="side-foot">
+      <div class="side-user" data-go="profile">
+        <span class="avatar" data-tone="mint" id="sideAvatar">夜</span>
+        <span class="side-user-text">
+          <strong id="sideNick">新同学</strong>
+          <span>查看我的名片</span>
+        </span>
+        <svg><use href="#i-chev-right"/></svg>
+      </div>
+      <button class="side-exit" type="button" id="logoutBtn">
+        <svg><use href="#i-logout"/></svg>
+        退出登录
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= 主区 ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="打开导航">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div>
+        <div class="page-title" id="pageTitle">大厅</div>
+        <div class="page-crumb" id="pageCrumb">发现 · 找队友、聊频道</div>
+      </div>
+
+      <div class="search-box">
+        <svg><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" placeholder="搜索队友、频道…" autocomplete="off" />
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-go="create" style="display:inline-flex">
+          <svg width="15" height="15"><use href="#i-plus"/></svg>
+          发起组队
+        </button>
+        <div style="position:relative">
+          <button class="icon-btn" type="button" id="notifBtn" aria-label="通知">
+            <svg><use href="#i-bell"/></svg>
+            <span class="dot-badge" id="notifDot">2</span>
+          </button>
+          <div class="popover" id="notifPopover" hidden>
+            <div class="popover-head">
+              <strong>通知</strong>
+              <button type="button" id="readAll">全部已读</button>
+            </div>
+            <div class="popover-list" id="notifList"></div>
+          </div>
+        </div>
+        <button class="top-avatar" type="button" data-go="profile">
+          <span class="avatar" data-tone="mint" id="topAvatar">夜</span>
+          <span id="topNick">新同学</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= 大厅 ================= -->
+      <section class="view is-active" id="view-home">
+        <div class="hello">
+          <div class="hello-copy">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>你好，<span id="helloTyping">新同学</span> 👋</h1>
+            <p id="helloSub">先补全名片，匹配度会更准。</p>
+            <div class="hello-actions" id="helloActions">
+              <button class="btn btn-primary btn-sm" type="button" data-go="matches">
+                看看谁在找队友
+                <svg width="15" height="15"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="btn btn-ghost btn-sm" type="button" data-go="profile">补全我的名片</button>
+            </div>
+          </div>
+          <div class="hello-side">
+            <div class="hello-stat"><b id="hsTeam">0</b><span>我的队伍人数</span></div>
+            <div class="hello-stat"><b id="hsInvites">3</b><span>待处理邀请</span></div>
+            <div class="hello-stat"><b id="hsMatch">12</b><span>今日匹配队友</span></div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-icon"><svg><use href="#i-users"/></svg></span>
+            <div><b id="statMates">8</b><span>技能匹配的队友</span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg><use href="#i-trophy"/></svg></span>
+            <div><b id="statFriends">0</b><span>我的好友</span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg><use href="#i-teams"/></svg></span>
+            <div><b id="statTeams">24</b><span>组队中的队伍</span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg><use href="#i-chat"/></svg></span>
+            <div><b id="statOnline">128</b><span>频道在线人数</span></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-col">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>与你匹配的队友</h2>
+                  <p class="sub">按技能 55% · 时间 30% · 目标 15% 计算</p>
+                </div>
+                <a class="more" href="#matches" data-view="matches">全部 <svg><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="card-body" id="homeMates"></div>
+            </section>
+
+
+          </div>
+
+          <div class="dash-col">
+            <section class="card team-card" id="homeTeamCard"></section>
+
+            <section class="card" id="homeInvitesCard" hidden>
+              <div class="card-head"><div><h2>收到的组队邀请</h2><p class="sub">接受后就会进队</p></div></div>
+              <div class="card-body" id="homeInvites"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h2>频道正在聊</h2>
+                  <p class="sub">最近 3 条</p>
+                </div>
+                <a class="more" href="#channels" data-view="channels">进频道 <svg><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="card-body" id="homeChat"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 找队员 ================= -->
+      <section class="view" id="view-matches">
+        <div class="view-head">
+          <div>
+            <h1>找队友</h1>
+            <p>按技能、空闲时间、目标筛选，找到同频的人。名片不会展示联系方式。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="refreshMates">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 5v6h-6"/></svg>
+              换一批
+            </button>
+            <button class="btn btn-primary btn-sm" type="button" data-go="create">发起组队</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips" id="skillFilter"></div>
+          <span class="spacer"></span>
+          <select class="select-mini" id="timeFilter" aria-label="按空闲时间筛选">
+            <option value="all">空闲时间不限</option>
+            <option value="周末">周末有空</option>
+            <option value="工作日晚">工作日晚</option>
+            <option value="深夜">深夜党</option>
+          </select>
+          <select class="select-mini" id="sortFilter" aria-label="排序方式">
+            <option value="match">匹配度优先</option>
+            <option value="new">最新加入</option>
+            <option value="online">在线优先</option>
+          </select>
+        </div>
+
+        <div class="mates-grid" id="matesGrid"></div>
+        <div class="empty" id="matesEmpty" hidden>没有符合条件的人，换个筛选试试。</div>
+      </section>
+
+      <!-- ================= 找比赛 ================= -->
+      <section class="view" id="view-competitions">
+        <div class="view-head">
+          <div>
+            <h1>找比赛</h1>
+            <p>这里只展示核对过官网的真实赛事，不预置示例数据。</p>
+          </div>
+        </div>
+        <div class="comps-grid" id="compsGrid"></div>
+        <div class="empty" id="compsEmpty">暂无赛事。真实比赛信息（截止日期、奖金、官网链接）需要管理员核对后录入。</div>
+      </section>
+
+      <!-- ================= 发起组队 ================= -->
+      <section class="view" id="view-create">
+        <div class="view-head">
+          <div>
+            <h1>发起组队</h1>
+            <p>说清楚要打什么、缺谁、什么时候碰头。发布后会出现在大厅和频道里。</p>
+          </div>
+        </div>
+
+        <form class="builder-grid" id="createForm" novalidate>
+          <div class="card form-card">
+            <div class="form-section">
+              <h3><span class="step-no">1</span>基本信息</h3>
+              <div class="field">
+                <label class="field-label" for="teamName">队伍名称</label>
+                <input class="input" id="teamName" maxlength="16" placeholder="例：一起做点事" autocomplete="off" />
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="teamCompName">比赛名称 <span>可留空，自己填</span></label>
+                  <input class="input" id="teamCompName" maxlength="40" placeholder="例：校园数据可视化大赛" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="teamGoal">目标</label>
+                  <select class="select" id="teamGoal">
+                    <option>冲进决赛</option>
+                    <option>拿一个完整作品</option>
+                    <option>先跑通流程练手</option>
+                    <option>长期合作做项目</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-no">2</span>还缺谁</h3>
+              <fieldset class="field">
+                <legend class="field-label">需要的角色 <span>可多选</span></legend>
+                <div class="chips" id="needChips">
+                  <label class="chip"><input type="checkbox" name="need" value="数据分析" checked /><span>数据分析</span></label>
+                  <label class="chip"><input type="checkbox" name="need" value="前端开发" /><span>前端开发</span></label>
+                  <label class="chip"><input type="checkbox" name="need" value="产品设计" /><span>产品设计</span></label>
+                  <label class="chip"><input type="checkbox" name="need" value="视觉设计" /><span>视觉设计</span></label>
+                  <label class="chip"><input type="checkbox" name="need" value="商业分析" /><span>商业分析</span></label>
+                  <label class="chip"><input type="checkbox" name="need" value="演讲表达" /><span>演讲表达</span></label>
+                  <button class="chip chip-add" type="button" id="addNeedChip">＋ 自定义角色</button>
+                </div>
+                <div class="chip-notes" id="needNotes"></div>
+              </fieldset>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="teamSize">队伍人数上限 <span>含自己，2–99 人</span></label>
+                  <div class="size-input">
+                    <input class="input" id="teamSize" type="number" inputmode="numeric" min="2" max="99" step="1" value="4" />
+                    <span class="size-unit">人</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="teamTime">碰头时间</label>
+                  <select class="select" id="teamTime">
+                    <option>工作日晚上</option>
+                    <option>周末白天</option>
+                    <option>周末晚上</option>
+                    <option>时间灵活</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-no">3</span>说两句</h3>
+              <div class="field">
+                <label class="field-label" for="teamDesc">队伍简介</label>
+                <textarea class="textarea" id="teamDesc" maxlength="160" placeholder="我们在做什么、做到哪一步、希望队友是什么样的人…"></textarea>
+                <p class="composer-hint"><span id="descCount">0</span>/160</p>
+              </div>
+              <div class="switch-row">
+                <div class="sr-text">
+                  <strong>同步到「找队友」频道</strong>
+                  <span>发布后自动在频道发一条招募消息</span>
+                </div>
+                <label class="switch"><input type="checkbox" id="syncChannel" checked /><i></i></label>
+              </div>
+            </div>
+
+            <p class="auth-error" id="createError" role="alert" hidden>
+              <svg width="15" height="15"><use href="#i-x"/></svg>
+              <span id="createErrorText"></span>
+            </p>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-primary" type="submit" id="publishTeam">
+                发布招募
+                <svg width="16" height="16"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="btn btn-ghost" type="reset">清空</button>
+            </div>
+          </div>
+
+          <aside class="preview-card">
+            <p class="preview-label">实时预览</p>
+            <div class="preview-hero">
+              <p class="ph-tag">RECRUITING · 招募中</p>
+              <h3 id="pvName">未命名队伍</h3>
+              <p id="pvComp">数字创新挑战赛</p>
+              <div class="preview-slots" id="pvSlots"></div>
+            </div>
+            <div class="preview-list">
+              <div class="pl"><span>目标</span><b id="pvGoal">冲进决赛</b></div>
+              <div class="pl"><span>缺位</span><b id="pvNeed">数据分析</b></div>
+              <div class="pl"><span>人数</span><b id="pvSize">2/3</b></div>
+              <div class="pl"><span>碰头</span><b id="pvTime">工作日晚上</b></div>
+            </div>
+            <div class="switch-row" style="margin-top:16px">
+              <div class="sr-text">
+                <strong>公开队伍</strong>
+                <span>允许任何人申请加入</span>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><i></i></label>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <!-- ================= 我的队伍 ================= -->
+      <section class="view" id="view-teams">
+        <div class="view-head">
+          <div>
+            <h1>我的队伍</h1>
+            <p>队伍满员后自动关闭招募；不活跃的队伍可以随时解散。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="shareTeamBtn">转发组队</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-go="matches">邀请队友</button>
+            <button class="btn btn-primary btn-sm" type="button" data-go="create">再发起一支</button>
+          </div>
+        </div>
+        <div class="team-detail">
+          <div class="dash-col" id="teamDetailMain"></div>
+          <div class="dash-col" id="teamDetailSide"></div>
+        </div>
+      </section>
+
+      <!-- ================= 好友 ================= -->
+      <section class="view" id="view-friends">
+        <div class="view-head">
+          <div>
+            <h1>好友</h1>
+            <p>好友之间可以互相邀请组队、转发频道；队伍和频道也能一键转发给好友。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="addFriendBtn">添加好友</button>
+            <button class="btn btn-primary btn-sm" type="button" data-go="matches">去找队友</button>
+          </div>
+        </div>
+        <div class="friends-grid" id="friendsGrid"></div>
+      </section>
+
+      <!-- ================= 我的名片 ================= -->
+      <section class="view" id="view-profile">
+        <div class="view-head">
+          <div>
+            <h1>我的名片</h1>
+            <p>名片会出现在「找队友」里。联系方式默认不公开，只有同意组队后可见。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="shareCard">分享名片</button>
+            <button class="btn btn-quiet btn-sm" type="button" id="deleteAccountBtn">注销账号</button>
+            <button class="btn btn-quiet btn-sm" type="button" id="profileLogout">退出登录</button>
+            <button class="btn btn-primary btn-sm" type="submit" form="profileForm">保存名片</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <form class="card form-card" id="profileForm" novalidate>
+            <div class="avatar-editor">
+              <span class="avatar avatar-lg" id="avatarPreview" data-tone="mint">夜</span>
+              <div class="avatar-editor-info">
+                <strong>头像</strong>
+                <p>上传一张正方形图片，会自动压缩后存到本地；也可以只保留字母头像。</p>
+                <div class="avatar-editor-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" id="uploadAvatar">上传图片</button>
+                  <button class="btn btn-quiet btn-sm" type="button" id="resetAvatar">恢复字母头像</button>
+                  <input type="file" id="avatarFile" accept="image/*" hidden />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pfNick">昵称</label>
+                <input class="input" id="pfNick" maxlength="12" autocomplete="nickname" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="pfHeadline">一句话介绍</label>
+                <input class="input" id="pfHeadline" maxlength="30" placeholder="例：会做数据看板，也能讲清楚故事" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pfCompetition">正在找的比赛 / 活动 <span>会展示给「找队友」的人</span></label>
+              <input class="input" id="pfCompetition" maxlength="40" placeholder="例：校园数据可视化大赛" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pfBio">关于我</label>
+              <textarea class="textarea" id="pfBio" maxlength="200" placeholder="做过什么、擅长什么、想找什么样的队友…"></textarea>
+              <p class="composer-hint"><span id="bioCount">0</span>/200</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">技能标签 <span>点 x 移除，最多 8 个</span></label>
+              <div class="chips" id="pfSkills"></div>
+              <div class="skill-input-row">
+                <input class="input" id="skillInput" maxlength="10" placeholder="输入技能后回车，例：SQL" />
+                <button class="btn btn-ghost" type="button" id="addSkill">添加</button>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend class="field-label">每周有空 <span>可多选</span></legend>
+              <div class="chips" id="pfTimes">
+                <label class="chip"><input type="checkbox" name="pfTime" value="周一晚" /><span>周一晚</span></label>
+                <label class="chip"><input type="checkbox" name="pfTime" value="周二晚" /><span>周二晚</span></label>
+                <label class="chip"><input type="checkbox" name="pfTime" value="周三晚" /><span>周三晚</span></label>
+                <label class="chip"><input type="checkbox" name="pfTime" value="周四晚" /><span>周四晚</span></label>
+                <label class="chip"><input type="checkbox" name="pfTime" value="周五晚" /><span>周五晚</span></label>
+                <label class="chip"><input type="checkbox" name="pfTime" value="周末" /><span>周末</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field-label" for="pfGoal">这学期的目标</label>
+                <select class="select" id="pfGoal">
+                  <option>冲进决赛</option>
+                  <option>拿一个完整作品</option>
+                  <option>先跑通流程练手</option>
+                  <option>长期合作做项目</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="pfLink">作品 / 主页链接</label>
+                <input class="input" id="pfLink" maxlength="80" placeholder="https://（选填）" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">名片配色</label>
+              <div class="avatar-tones" id="tonePicker">
+                <button class="tone-dot" type="button" data-tone="mint" aria-label="薄荷"></button>
+                <button class="tone-dot" type="button" data-tone="cyan" aria-label="青蓝"></button>
+                <button class="tone-dot" type="button" data-tone="deep" aria-label="深湖"></button>
+                <button class="tone-dot" type="button" data-tone="ice" aria-label="冰蓝"></button>
+                <button class="tone-dot" type="button" data-tone="paper" aria-label="浅白"></button>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <div class="sr-text">
+                <strong>在「找队友」里公开名片</strong>
+                <span>关闭后不会被推荐给其他人</span>
+              </div>
+              <label class="switch"><input type="checkbox" id="pfVisible" checked /><i></i></label>
+            </div>
+
+            <p class="auth-error" id="profileError" role="alert" hidden>
+              <svg width="15" height="15"><use href="#i-x"/></svg>
+              <span id="profileErrorText"></span>
+            </p>
+          </form>
+
+          <aside>
+            <article class="biz-card" id="bizCard">
+              <div class="biz-avatar" id="bizAvatar">夜</div>
+              <div class="biz-name">
+                <h3 id="bizNick">新同学</h3>
+                <span class="tag tag-ok">在线</span>
+              </div>
+              <p class="biz-headline" id="bizHeadline">会做数据看板，也能讲清楚故事</p>
+              <dl class="biz-rows">
+                <div class="biz-row"><dt>技能</dt><dd><div class="biz-tags" id="bizSkills"></div></dd></div>
+                <div class="biz-row"><dt>有空</dt><dd><div class="biz-tags" id="bizTimes"></div></dd></div>
+                <div class="biz-row"><dt>目标</dt><dd id="bizGoal">冲进决赛</dd></div>
+                <div class="biz-row"><dt>关于</dt><dd id="bizBio">—</dd></div>
+              </dl>
+              <div class="biz-foot">
+                <span class="tag">组队吧</span>
+                <span class="tag tag-sky">TEAM UP</span>
+                <span class="biz-qr" aria-hidden="true"></span>
+              </div>
+            </article>
+            <p class="composer-hint" style="margin-top:12px;justify-content:center">名片预览 · 别人看到的就是这样</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 频道 ================= -->
+      <section class="view" id="view-channels">
+        <div class="chat-shell">
+          <aside class="chat-side">
+            <div class="chat-side-head">
+              <div>
+                <h2>频道</h2>
+                <p>按兴趣和话题分圈子</p>
+              </div>
+              <button class="icon-btn" type="button" id="newChannelBtn" aria-label="创建频道">
+                <svg><use href="#i-plus"/></svg>
+              </button>
+            </div>
+            <div class="chat-channels" id="channelList"></div>
+          </aside>
+
+          <div class="chat-main">
+            <div class="chat-head">
+              <div class="ch-title">
+                <h3><span id="chatIcon" style="color:var(--tiffany)">#</span> <span id="chatName">综合大厅</span> <span class="tag tag-ok" id="chatOwnerTag" hidden>频道主</span></h3>
+                <p id="chatDesc">所有人都在这里，先打个招呼吧</p>
+              </div>
+              <div class="chat-actions">
+                <button class="btn btn-quiet btn-sm" type="button" id="deleteChannelBtn" hidden>解散频道</button>
+                <button class="icon-btn" type="button" id="shareChannelBtn" aria-label="分享频道">
+                  <svg><use href="#i-share"/></svg>
+                </button>
+                <button class="icon-btn" type="button" id="chatMembersBtn" aria-label="成员">
+                  <svg><use href="#i-members"/></svg>
+                </button>
+                <button class="icon-btn" type="button" id="chatSearchBtn" aria-label="搜索频道">
+                  <svg><use href="#i-search"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="online-strip">
+              <div class="avatar-stack" id="onlineStack"></div>
+              <span><b id="onlineCount">36</b> 人在线</span>
+            </div>
+
+            <div class="messages" id="messages"></div>
+            <div class="typing" id="typing">
+              <span>有人正在输入</span><i></i><i></i><i></i>
+            </div>
+
+            <form class="composer" id="composer">
+              <div class="quote-bar" id="quoteBar" hidden>
+                <span class="quote-mark">引用</span>
+                <div class="quote-info">
+                  <strong id="quoteAuthor"></strong>
+                  <span id="quoteText"></span>
+                </div>
+                <button class="quote-cancel" type="button" id="cancelQuote" aria-label="取消引用">
+                  <svg><use href="#i-x"/></svg>
+                </button>
+              </div>
+              <div class="emoji-pop" id="emojiPop" hidden>
+                <div class="emoji-tabs" id="emojiTabs"></div>
+                <div class="emoji-grid" id="emojiGrid"></div>
+              </div>
+              <div class="composer-row">
+                <textarea id="msgInput" rows="1" maxlength="500" placeholder="说点什么… 用 @ 提到队友"></textarea>
+                <div class="composer-tools">
+                  <button class="tool-btn" type="button" id="imgBtn" aria-label="发送图片">
+                    <svg><use href="#i-image"/></svg>
+                  </button>
+                  <button class="tool-btn" type="button" id="emojiBtn" aria-label="表情">
+                    <svg><use href="#i-smile"/></svg>
+                  </button>
+                  <button class="tool-btn" type="button" id="linkBtn" aria-label="插入链接">
+                    <svg><use href="#i-link"/></svg>
+                  </button>
+                  <button class="send-btn" type="submit" id="sendBtn" aria-label="发送">
+                    <svg><use href="#i-send"/></svg>
+                  </button>
+                </div>
+              </div>
+              <input type="file" id="imageFile" accept="image/*" hidden />
+              <p class="composer-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行 · 发出的消息 30 秒内可撤回</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden></div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="assets/js/store.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
